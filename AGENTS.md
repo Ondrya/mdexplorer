@@ -85,7 +85,11 @@ the CI steps may depend on a real PlantUML server.
 - Diagram source is never interpolated into HTML. It travels as data, is rendered to SVG, and
   is displayed as an image (`blob:` URL). Diagram cards are hydrated by the webview.
 - PlantUML requests go only to the configured `mdexplorer.plantuml.serverUrl`. An empty value
-  disables rendering. HTTPS is required except for loopback hosts. Redirects are rejected.
+  disables rendering. HTTPS is required except for loopback hosts. Custom servers receive the
+  raw document as POST `<serverUrl>/svg`. Public `plantuml.com` uses its working GET endpoint
+  `/plantuml/svg/<deflate+PlantUML-encoded document>` because its POST endpoint is broken
+  behind the CDN. Cross-origin redirects and 307/308 redirects are rejected; same-origin
+  301/302/303 redirects are followed with GET only (rewriting `/uml/<encoded>` to `/svg/...`).
 - `!include*`, `!import*` and `%getenv*` are rejected before any PlantUML request is sent.
 - Add tests for resolver, anchor, history and PlantUML client changes. Mock HTTP servers are
   allowed in tests; real `plantuml.com` calls are not part of CI.
