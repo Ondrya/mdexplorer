@@ -1,0 +1,110 @@
+{
+  "name": "mdexplorer",
+  "displayName": "Repo Viewer",
+  "description": "Read-only repository viewer: rendered Markdown, working navigation, Mermaid and PlantUML diagrams in one VS Code tab.",
+  "version": "0.1.0",
+  "publisher": "ondrya",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ondrya/mdexplorer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ondrya/mdexplorer/issues"
+  },
+  "homepage": "https://github.com/Ondrya/mdexplorer#readme",
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "mermaid",
+    "plantuml",
+    "documentation",
+    "viewer"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onWebviewPanel:mdexplorer.repoViewer"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mdexplorer.openViewer",
+        "title": "Открыть репозиторий",
+        "category": "Repo Viewer",
+        "icon": "$(book)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mdexplorer.openViewer",
+          "group": "navigation@90",
+          "when": "workspaceFolderCount > 0"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "mdexplorer.openViewer",
+          "group": "navigation@90",
+          "when": "resourceExtname == .md || resourceExtname == .markdown"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Repo Viewer",
+      "properties": {
+        "mdexplorer.plantuml.serverUrl": {
+          "type": "string",
+          "default": "https://www.plantuml.com/plantuml",
+          "scope": "resource",
+          "markdownDescription": "Базовый URL сервера PlantUML. Расширение отправляет запрос на `<URL>/svg`. Пустая строка отключает рендер PlantUML — диаграммы показываются только кодом. Допускается HTTPS или HTTP только для localhost."
+        },
+        "mdexplorer.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "markdownDescription": "Дополнительные glob-шаблоны, исключаемые из дерева документов (например, `**/fixtures/**`)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs --production",
+    "build:dev": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "check": "tsc --noEmit && eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ui:harness": "node -e \"require('node:fs').mkdirSync('artifacts/harness',{recursive:true})\" && esbuild test/harness/server.mjs --bundle --platform=node --format=esm --packages=external --outfile=artifacts/harness/server.bundle.mjs && node artifacts/harness/server.bundle.mjs",
+    "package": "npm run build && node -e \"require('node:fs').mkdirSync('artifacts',{recursive:true})\" && vsce package --no-dependencies --out artifacts/mdexplorer.vsix"
+  },
+  "dependencies": {
+    "github-slugger": "^2.0.0",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^15.2.1",
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
