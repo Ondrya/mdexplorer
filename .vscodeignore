@@ -6,6 +6,7 @@ test/**
 coverage/**
 artifacts/**
 examples/**
+docs/**
 node_modules/**
 dist/**/*.map
 *.ts
