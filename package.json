@@ -2,7 +2,7 @@
   "name": "mdexplorer",
   "displayName": "Repo Viewer",
   "description": "Read-only repository viewer: rendered Markdown, working navigation, Mermaid and PlantUML diagrams in one VS Code tab.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "ondrya",
   "license": "MIT",
   "repository": {
@@ -28,6 +28,7 @@
     "viewer"
   ],
   "main": "./dist/extension.js",
+  "icon": "images/icon.png",
   "activationEvents": [
     "onWebviewPanel:mdexplorer.repoViewer"
   ],
