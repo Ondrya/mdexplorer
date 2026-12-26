@@ -1,5 +1,7 @@
 # Repo Viewer (mdexplorer)
 
+<p><img src="images/icon.png" alt="Логотип Repo Viewer" width="128" height="128"></p>
+
 Расширение VS Code для чтения репозитория как документации. Один постоянный таб объединяет дерево Markdown-документов, отрендеренную страницу и оглавление. Не нужно переключать Markdown-файл в режим preview: страница сразу открывается в Repo Viewer, а ссылки, якоря и история работают внутри вьюера.
 
 ![Repo Viewer: дерево документов, отрендеренный Markdown и диаграммы](docs/screenshots/overview-dark.png)
