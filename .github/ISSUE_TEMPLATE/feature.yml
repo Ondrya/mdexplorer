@@ -1,0 +1,46 @@
+name: Feature
+description: Новая возможность или улучшение продукта
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Проблема пользователя
+      description: Что человек пытается сделать и что мешает?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Предлагаемое решение
+      description: Опишите желаемое поведение, не обязательно реализацию.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки
+      description: Проверяемые пункты, по которым можно принять работу.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Вне рамок
+      description: Что сознательно не делаем в этой задаче.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      options:
+        - viewer
+        - navigation
+        - markdown
+        - diagrams
+        - plantuml
+        - dx / ci
+    validations:
+      required: true

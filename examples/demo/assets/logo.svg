@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="72" viewBox="0 0 240 72" role="img" aria-label="Repo Viewer">
+  <rect width="240" height="72" rx="12" fill="#1f6feb"/>
+  <rect x="18" y="18" width="36" height="36" rx="8" fill="#ffffff"/>
+  <text x="36" y="43" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1f6feb">M↓</text>
+  <text x="68" y="43" font-family="Segoe UI, sans-serif" font-size="20" font-weight="600" fill="#ffffff">Repo Viewer</text>
+</svg>
